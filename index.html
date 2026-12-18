@@ -44,7 +44,7 @@
   /* ---------- açılış ---------- */
   .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; --mx: 50%; --my: 50%; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -3;
-    background: radial-gradient(70% 60% at 50% 60%, var(--board-2), var(--board) 75%); }
+    background: radial-gradient(circle 400px at var(--mx) var(--my), rgba(243,217,164,.13), transparent 70%), radial-gradient(70% 60% at 50% 60%, var(--board-2), var(--board) 75%); }
   .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: radial-gradient(46% 34% at 50% 50%, rgba(15,27,23,.82), rgba(15,27,23,0) 100%); }
   .hero .wrap { position: relative; z-index: 2; text-align: center; padding: 120px 0; }
@@ -55,13 +55,13 @@
   .field { position: absolute; inset: 0; margin: 0; padding: 0; overflow: hidden; pointer-events: none; list-style: none; }
   .field.dim { z-index: -2; }
   .field.lit { z-index: 0;
-    -webkit-mask-image: radial-gradient(circle 250px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%);
-            mask-image: radial-gradient(circle 250px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
+    -webkit-mask-image: radial-gradient(circle 320px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%);
+            mask-image: radial-gradient(circle 320px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%); }
   .field li { position: absolute; left: calc(var(--px) * 1%); top: calc(var(--py) * 1%); --px: var(--dx); --py: var(--dy);
     transform-origin: calc(50vw - var(--px) * 1vw) calc(50svh - var(--py) * 1svh); max-width: min(var(--w, 20ch), 14ch); --wx: .6vw; --wy: .8svh; font-family: var(--serif); font-weight: 500; font-size: var(--s, 1.15rem); line-height: 1.35;
     opacity: 0; animation: zoom var(--d, 50s) linear var(--delay, 0s) infinite ; }
   .dim li { color: var(--steam); --o: var(--dim, .4); --bz: 1; }
-  .lit li { color: var(--lamp); --o: .95; text-shadow: 0 0 22px rgba(243,217,164,.35); }
+  .lit li { color: var(--lamp); --o: 1; text-shadow: 0 0 26px rgba(243,217,164,.55), 0 0 4px rgba(243,217,164,.3); }
   /* derinlikten yaklaşır: küçük, flu ve soluk başlar; ortada net; büyüyüp silinir. (zoom-out sürümünde ters yönde oynar) */
   @keyframes zoom {
     0%  { transform: scale(0.300); opacity: 0; filter: blur(calc(var(--bz, 0) * (var(--b, 0px) + 6px))); }
@@ -102,8 +102,8 @@
     .field li:nth-child(4) { --px: 53; --py: 15; }
     .field li:nth-child(5) { --px: 6; --py: 38; }
     .field li:nth-child(6) { --px: 53; --py: 70; }
-    .field.lit { -webkit-mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%);
-                         mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
+    .field.lit { -webkit-mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%);
+                         mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%); }
   }
 
   /* ---------- bölümler ---------- */
@@ -118,23 +118,25 @@
             mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
   .brands { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
   .stage { --mx: 50%; --my: 50%; }
+  .stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 400px 190px at var(--mx) var(--my), rgba(243,217,164,.12), transparent 100%);
+    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
   .brands li { position: absolute; left: 0; top: var(--t); white-space: nowrap; --k: 1;
     transform: translateX(100vw); animation: fly var(--d) linear var(--dl) infinite; will-change: transform; }
   .brands .n { display: block; font-family: var(--serif); font-weight: 500; font-size: calc(var(--fs) * var(--k)); line-height: 1.1; letter-spacing: -.015em; }
   .brands .s { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.3; }
   .brands.dim li { color: var(--steam); opacity: calc(var(--o) * .6); filter: blur(var(--b, 2px)); }
   .brands.lit { pointer-events: none;
-    -webkit-mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%);
-            mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
-  .brands.lit li { color: var(--lamp); opacity: .95; text-shadow: 0 0 22px rgba(243,217,164,.35); }
+    -webkit-mask-image: radial-gradient(circle 290px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%);
+            mask-image: radial-gradient(circle 290px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%); }
+  .brands.lit li { color: var(--lamp); opacity: 1; text-shadow: 0 0 26px rgba(243,217,164,.55), 0 0 4px rgba(243,217,164,.3); }
   .brands.lit .s { color: var(--brass); }
   @keyframes fly { from { transform: translateX(100vw); } to { transform: translateX(-120%); } }
   @media (max-width: 1000px) { .brands li { --k: .8; } }
   @media (max-width: 700px) {
     .stage { height: 440px; }
     .brands li { --k: .62; top: var(--tm); animation-duration: var(--dm); animation-delay: var(--dlm); }
-    .brands.lit { -webkit-mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%);
-                          mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
+    .brands.lit { -webkit-mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%);
+                          mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000 0%, rgba(0,0,0,.72) 52%, transparent 100%); }
   }
   .fine { margin: 18px 0 0; font-size: .85rem; color: var(--steam); }
 
@@ -193,6 +195,8 @@
     .cue { display: none; }
     .field li { animation: none; opacity: var(--dim, .4); filter: none; transform: none; }
     .field.lit { display: none; }
+    .hero::before { background: radial-gradient(70% 60% at 50% 60%, var(--board-2), var(--board) 75%); }
+    .stage::before { display: none; }
     .js .flow::before, .js .flow li::before { transform: none; opacity: 1; transition: none; }
     .btn { transition: none; }
     .type .c.cur::after { display: none; }
@@ -217,30 +221,30 @@
 <main>
   <div class="hero" id="hero">
     <ul class="field dim" aria-hidden="true">
-      <li style="--dx:6;--dy:17;--s:1.5rem;--delay:-8.45s;--d:58s;--w:14ch;--dim:.4;--b:2px;--ax0:-2.11;--ay0:-6.28;--ar0:0.75;--ax1:-5.13;--ay1:0.65;--ar1:-0.67;--ax2:-5.30;--ay2:0.13;--ar2:-2.31;--ax3:-0.80;--ay3:-7.74;--ar3:-2.05;--ax4:-0.91;--ay4:5.88;--ar4:-1.88;--ax5:-3.32;--ay5:2.29;--ar5:2.24;--ax6:0.93;--ay6:-1.86;--ar6:2.38">Sadakat satın alınabilir mi?</li>
-      <li style="--dx:51;--dy:47;--s:1.15rem;--delay:-26.73s;--d:46s;--w:18ch;--dim:.5;--b:0px;--ax0:-5.44;--ay0:6.45;--ar0:-1.05;--ax1:-4.27;--ay1:-6.88;--ar1:-0.96;--ax2:3.79;--ay2:-5.75;--ar2:0.41;--ax3:1.67;--ay3:-2.30;--ar3:0.24;--ax4:-5.25;--ay4:-7.93;--ar4:-1.47;--ax5:2.16;--ay5:-1.30;--ar5:-0.93;--ax6:1.03;--ay6:-0.84;--ar6:-1.00">Puan vermek sadakat için yeterli midir?</li>
-      <li style="--dx:30;--dy:78;--s:1.4rem;--delay:-9.48s;--d:64s;--w:14ch;--dim:.38;--b:2px;--ax0:3.53;--ay0:3.58;--ar0:-1.28;--ax1:0.89;--ay1:0.45;--ar1:1.88;--ax2:2.75;--ay2:-3.82;--ar2:2.40;--ax3:-4.58;--ay3:-1.47;--ar3:1.29;--ax4:-4.18;--ay4:-0.20;--ar4:-2.30;--ax5:2.02;--ay5:4.76;--ar5:0.37;--ax6:4.51;--ay6:-3.35;--ar6:0.98">İndirim bitince kim kalır?</li>
-      <li style="--dx:72;--dy:17;--s:1.1rem;--delay:-50.91s;--d:52s;--w:17ch;--dim:.48;--b:1px;--ax0:1.13;--ay0:1.44;--ar0:-0.22;--ax1:4.08;--ay1:8.00;--ar1:-0.13;--ax2:1.97;--ay2:-7.91;--ar2:1.01;--ax3:1.77;--ay3:8.88;--ar3:1.61;--ax4:-2.58;--ay4:-2.06;--ar4:0.84;--ax5:-5.73;--ay5:-0.69;--ar5:-1.66;--ax6:-4.59;--ay6:-7.94;--ar6:1.34">Sadakat yaratacak sihirli bir şablon var mıdır?</li>
-      <li style="--dx:7;--dy:47;--s:1.3rem;--delay:-67.20s;--d:70s;--w:14ch;--dim:.35;--b:2.5px;--ax0:-4.45;--ay0:-4.54;--ar0:-0.55;--ax1:4.46;--ay1:-7.55;--ar1:-0.25;--ax2:0.59;--ay2:6.90;--ar2:1.60;--ax3:4.37;--ay3:-3.99;--ar3:-0.42;--ax4:-1.69;--ay4:6.92;--ar4:2.29;--ax5:-4.19;--ay5:-5.83;--ar5:-1.34;--ax6:-3.20;--ay6:-0.27;--ar6:0.45">Bugün gelen yarın da gelir mi?</li>
-      <li style="--dx:52;--dy:78;--s:1.05rem;--delay:-42.15s;--d:48s;--w:18ch;--dim:.5;--b:0px;--ax0:-2.85;--ay0:-8.93;--ar0:-0.41;--ax1:-1.57;--ay1:1.19;--ar1:2.27;--ax2:2.29;--ay2:0.28;--ar2:0.59;--ax3:2.11;--ay3:-8.03;--ar3:2.00;--ax4:3.36;--ay4:6.74;--ar4:1.49;--ax5:-1.29;--ay5:-1.82;--ar5:-1.98;--ax6:1.61;--ay6:-7.88;--ar6:-2.16">Tek bir sadakat programı her senaryoda tutar mı?</li>
-      <li style="--dx:28;--dy:17;--s:1.15rem;--delay:-42.64s;--d:60s;--w:18ch;--dim:.42;--b:1.5px;--ax0:-3.49;--ay0:-6.08;--ar0:-0.80;--ax1:-5.37;--ay1:-9.00;--ar1:-1.74;--ax2:-4.78;--ay2:-2.46;--ar2:-2.37;--ax3:4.49;--ay3:2.05;--ar3:-1.76;--ax4:-2.97;--ay4:-2.75;--ar4:-0.68;--ax5:-4.53;--ay5:6.28;--ar5:2.47;--ax6:-0.41;--ay6:-0.29;--ar6:-2.07">Ödül için gelen, ödülden sonra da gelir mi?</li>
-      <li style="--dx:73;--dy:47;--s:1.2rem;--delay:-13.31s;--d:54s;--w:16ch;--dim:.45;--b:1px;--ax0:-4.77;--ay0:-2.83;--ar0:-1.18;--ax1:3.95;--ay1:-6.09;--ar1:-2.38;--ax2:5.41;--ay2:0.51;--ar2:-1.77;--ax3:0.52;--ay3:-8.51;--ar3:0.14;--ax4:5.74;--ay4:6.54;--ar4:0.98;--ax5:-2.87;--ay5:-2.40;--ar5:-1.66;--ax6:3.26;--ay6:0.59;--ar6:1.40">Müşteri neden gider, neden kalır?</li>
-      <li style="--dx:8;--dy:78;--s:1.45rem;--delay:-8.61s;--d:66s;--w:12ch;--dim:.32;--b:2.5px;--ax0:-2.04;--ay0:-4.99;--ar0:1.56;--ax1:5.82;--ay1:6.35;--ar1:1.53;--ax2:3.82;--ay2:4.32;--ar2:-1.37;--ax3:0.21;--ay3:-2.60;--ar3:-2.36;--ax4:-5.66;--ay4:-3.97;--ar4:-1.20;--ax5:2.31;--ay5:8.22;--ar5:-0.26;--ax6:5.24;--ay6:8.78;--ar6:2.28">Sadakat ölçülebilir mi?</li>
-      <li style="--dx:50;--dy:17;--s:1.05rem;--delay:-12.30s;--d:44s;--w:18ch;--dim:.5;--b:0px;--ax0:-1.62;--ay0:-5.03;--ar0:-1.37;--ax1:-3.64;--ay1:-5.32;--ar1:0.62;--ax2:4.80;--ay2:6.13;--ar2:-0.10;--ax3:1.84;--ay3:5.39;--ar3:-2.08;--ax4:1.93;--ay4:7.38;--ar4:1.41;--ax5:3.00;--ay5:-0.40;--ar5:-1.61;--ax6:3.47;--ay6:-3.01;--ar6:1.50">Sadık müşteri ile alışkanlığı olan müşteri aynı şey mi?</li>
-      <li style="--dx:73;--dy:78;--s:1.2rem;--delay:-52.32s;--d:56s;--w:18ch;--dim:.42;--b:1px;--ax0:5.66;--ay0:-1.87;--ar0:-0.49;--ax1:5.36;--ay1:4.05;--ar1:-1.65;--ax2:-4.48;--ay2:-6.28;--ar2:2.02;--ax3:3.68;--ay3:-6.37;--ar3:1.63;--ax4:5.76;--ay4:2.83;--ar4:-0.75;--ax5:0.58;--ay5:-6.64;--ar5:-2.43;--ax6:5.65;--ay6:2.69;--ar6:0.13">Sadakat bir kez mi kazanılır, her gün yeniden mi?</li>
+      <li style="--dx:6;--dy:17;--s:1.5rem;--delay:-5.24s;--d:36s;--w:14ch;--dim:.4;--b:2px;--ax0:-2.11;--ay0:-6.28;--ar0:0.75;--ax1:-5.13;--ay1:0.65;--ar1:-0.67;--ax2:-5.30;--ay2:0.13;--ar2:-2.31;--ax3:-0.80;--ay3:-7.74;--ar3:-2.05;--ax4:-0.91;--ay4:5.88;--ar4:-1.88;--ax5:-3.32;--ay5:2.29;--ar5:2.24;--ax6:0.93;--ay6:-1.86;--ar6:2.38">Sadakat satın alınabilir mi?</li>
+      <li style="--dx:51;--dy:47;--s:1.15rem;--delay:-16.85s;--d:29s;--w:18ch;--dim:.5;--b:0px;--ax0:-5.44;--ay0:6.45;--ar0:-1.05;--ax1:-4.27;--ay1:-6.88;--ar1:-0.96;--ax2:3.79;--ay2:-5.75;--ar2:0.41;--ax3:1.67;--ay3:-2.30;--ar3:0.24;--ax4:-5.25;--ay4:-7.93;--ar4:-1.47;--ax5:2.16;--ay5:-1.30;--ar5:-0.93;--ax6:1.03;--ay6:-0.84;--ar6:-1.00">Puan vermek sadakat için yeterli midir?</li>
+      <li style="--dx:30;--dy:78;--s:1.4rem;--delay:-5.93s;--d:40s;--w:14ch;--dim:.38;--b:2px;--ax0:3.53;--ay0:3.58;--ar0:-1.28;--ax1:0.89;--ay1:0.45;--ar1:1.88;--ax2:2.75;--ay2:-3.82;--ar2:2.40;--ax3:-4.58;--ay3:-1.47;--ar3:1.29;--ax4:-4.18;--ay4:-0.20;--ar4:-2.30;--ax5:2.02;--ay5:4.76;--ar5:0.37;--ax6:4.51;--ay6:-3.35;--ar6:0.98">İndirim bitince kim kalır?</li>
+      <li style="--dx:72;--dy:17;--s:1.1rem;--delay:-32.31s;--d:33s;--w:17ch;--dim:.48;--b:1px;--ax0:1.13;--ay0:1.44;--ar0:-0.22;--ax1:4.08;--ay1:8.00;--ar1:-0.13;--ax2:1.97;--ay2:-7.91;--ar2:1.01;--ax3:1.77;--ay3:8.88;--ar3:1.61;--ax4:-2.58;--ay4:-2.06;--ar4:0.84;--ax5:-5.73;--ay5:-0.69;--ar5:-1.66;--ax6:-4.59;--ay6:-7.94;--ar6:1.34">Sadakat yaratacak sihirli bir şablon var mıdır?</li>
+      <li style="--dx:7;--dy:47;--s:1.3rem;--delay:-42.24s;--d:44s;--w:14ch;--dim:.35;--b:2.5px;--ax0:-4.45;--ay0:-4.54;--ar0:-0.55;--ax1:4.46;--ay1:-7.55;--ar1:-0.25;--ax2:0.59;--ay2:6.90;--ar2:1.60;--ax3:4.37;--ay3:-3.99;--ar3:-0.42;--ax4:-1.69;--ay4:6.92;--ar4:2.29;--ax5:-4.19;--ay5:-5.83;--ar5:-1.34;--ax6:-3.20;--ay6:-0.27;--ar6:0.45">Bugün gelen yarın da gelir mi?</li>
+      <li style="--dx:52;--dy:78;--s:1.05rem;--delay:-26.34s;--d:30s;--w:18ch;--dim:.5;--b:0px;--ax0:-2.85;--ay0:-8.93;--ar0:-0.41;--ax1:-1.57;--ay1:1.19;--ar1:2.27;--ax2:2.29;--ay2:0.28;--ar2:0.59;--ax3:2.11;--ay3:-8.03;--ar3:2.00;--ax4:3.36;--ay4:6.74;--ar4:1.49;--ax5:-1.29;--ay5:-1.82;--ar5:-1.98;--ax6:1.61;--ay6:-7.88;--ar6:-2.16">Tek bir sadakat programı her senaryoda tutar mı?</li>
+      <li style="--dx:28;--dy:17;--s:1.15rem;--delay:-27.01s;--d:38s;--w:18ch;--dim:.42;--b:1.5px;--ax0:-3.49;--ay0:-6.08;--ar0:-0.80;--ax1:-5.37;--ay1:-9.00;--ar1:-1.74;--ax2:-4.78;--ay2:-2.46;--ar2:-2.37;--ax3:4.49;--ay3:2.05;--ar3:-1.76;--ax4:-2.97;--ay4:-2.75;--ar4:-0.68;--ax5:-4.53;--ay5:6.28;--ar5:2.47;--ax6:-0.41;--ay6:-0.29;--ar6:-2.07">Ödül için gelen, ödülden sonra da gelir mi?</li>
+      <li style="--dx:73;--dy:47;--s:1.2rem;--delay:-8.38s;--d:34s;--w:16ch;--dim:.45;--b:1px;--ax0:-4.77;--ay0:-2.83;--ar0:-1.18;--ax1:3.95;--ay1:-6.09;--ar1:-2.38;--ax2:5.41;--ay2:0.51;--ar2:-1.77;--ax3:0.52;--ay3:-8.51;--ar3:0.14;--ax4:5.74;--ay4:6.54;--ar4:0.98;--ax5:-2.87;--ay5:-2.40;--ar5:-1.66;--ax6:3.26;--ay6:0.59;--ar6:1.40">Müşteri neden gider, neden kalır?</li>
+      <li style="--dx:8;--dy:78;--s:1.45rem;--delay:-5.35s;--d:41s;--w:12ch;--dim:.32;--b:2.5px;--ax0:-2.04;--ay0:-4.99;--ar0:1.56;--ax1:5.82;--ay1:6.35;--ar1:1.53;--ax2:3.82;--ay2:4.32;--ar2:-1.37;--ax3:0.21;--ay3:-2.60;--ar3:-2.36;--ax4:-5.66;--ay4:-3.97;--ar4:-1.20;--ax5:2.31;--ay5:8.22;--ar5:-0.26;--ax6:5.24;--ay6:8.78;--ar6:2.28">Sadakat ölçülebilir mi?</li>
+      <li style="--dx:50;--dy:17;--s:1.05rem;--delay:-7.55s;--d:27s;--w:18ch;--dim:.5;--b:0px;--ax0:-1.62;--ay0:-5.03;--ar0:-1.37;--ax1:-3.64;--ay1:-5.32;--ar1:0.62;--ax2:4.80;--ay2:6.13;--ar2:-0.10;--ax3:1.84;--ay3:5.39;--ar3:-2.08;--ax4:1.93;--ay4:7.38;--ar4:1.41;--ax5:3.00;--ay5:-0.40;--ar5:-1.61;--ax6:3.47;--ay6:-3.01;--ar6:1.50">Sadık müşteri ile alışkanlığı olan müşteri aynı şey mi?</li>
+      <li style="--dx:73;--dy:78;--s:1.2rem;--delay:-32.70s;--d:35s;--w:18ch;--dim:.42;--b:1px;--ax0:5.66;--ay0:-1.87;--ar0:-0.49;--ax1:5.36;--ay1:4.05;--ar1:-1.65;--ax2:-4.48;--ay2:-6.28;--ar2:2.02;--ax3:3.68;--ay3:-6.37;--ar3:1.63;--ax4:5.76;--ay4:2.83;--ar4:-0.75;--ax5:0.58;--ay5:-6.64;--ar5:-2.43;--ax6:5.65;--ay6:2.69;--ar6:0.13">Sadakat bir kez mi kazanılır, her gün yeniden mi?</li>
     </ul>
     <ul class="field lit" aria-hidden="true">
-      <li style="--dx:6;--dy:17;--s:1.5rem;--delay:-8.45s;--d:58s;--w:14ch;--ax0:-2.11;--ay0:-6.28;--ar0:0.75;--ax1:-5.13;--ay1:0.65;--ar1:-0.67;--ax2:-5.30;--ay2:0.13;--ar2:-2.31;--ax3:-0.80;--ay3:-7.74;--ar3:-2.05;--ax4:-0.91;--ay4:5.88;--ar4:-1.88;--ax5:-3.32;--ay5:2.29;--ar5:2.24;--ax6:0.93;--ay6:-1.86;--ar6:2.38">Sadakat satın alınabilir mi?</li>
-      <li style="--dx:51;--dy:47;--s:1.15rem;--delay:-26.73s;--d:46s;--w:18ch;--ax0:-5.44;--ay0:6.45;--ar0:-1.05;--ax1:-4.27;--ay1:-6.88;--ar1:-0.96;--ax2:3.79;--ay2:-5.75;--ar2:0.41;--ax3:1.67;--ay3:-2.30;--ar3:0.24;--ax4:-5.25;--ay4:-7.93;--ar4:-1.47;--ax5:2.16;--ay5:-1.30;--ar5:-0.93;--ax6:1.03;--ay6:-0.84;--ar6:-1.00">Puan vermek sadakat için yeterli midir?</li>
-      <li style="--dx:30;--dy:78;--s:1.4rem;--delay:-9.48s;--d:64s;--w:14ch;--ax0:3.53;--ay0:3.58;--ar0:-1.28;--ax1:0.89;--ay1:0.45;--ar1:1.88;--ax2:2.75;--ay2:-3.82;--ar2:2.40;--ax3:-4.58;--ay3:-1.47;--ar3:1.29;--ax4:-4.18;--ay4:-0.20;--ar4:-2.30;--ax5:2.02;--ay5:4.76;--ar5:0.37;--ax6:4.51;--ay6:-3.35;--ar6:0.98">İndirim bitince kim kalır?</li>
-      <li style="--dx:72;--dy:17;--s:1.1rem;--delay:-50.91s;--d:52s;--w:17ch;--ax0:1.13;--ay0:1.44;--ar0:-0.22;--ax1:4.08;--ay1:8.00;--ar1:-0.13;--ax2:1.97;--ay2:-7.91;--ar2:1.01;--ax3:1.77;--ay3:8.88;--ar3:1.61;--ax4:-2.58;--ay4:-2.06;--ar4:0.84;--ax5:-5.73;--ay5:-0.69;--ar5:-1.66;--ax6:-4.59;--ay6:-7.94;--ar6:1.34">Sadakat yaratacak sihirli bir şablon var mıdır?</li>
-      <li style="--dx:7;--dy:47;--s:1.3rem;--delay:-67.20s;--d:70s;--w:14ch;--ax0:-4.45;--ay0:-4.54;--ar0:-0.55;--ax1:4.46;--ay1:-7.55;--ar1:-0.25;--ax2:0.59;--ay2:6.90;--ar2:1.60;--ax3:4.37;--ay3:-3.99;--ar3:-0.42;--ax4:-1.69;--ay4:6.92;--ar4:2.29;--ax5:-4.19;--ay5:-5.83;--ar5:-1.34;--ax6:-3.20;--ay6:-0.27;--ar6:0.45">Bugün gelen yarın da gelir mi?</li>
-      <li style="--dx:52;--dy:78;--s:1.05rem;--delay:-42.15s;--d:48s;--w:18ch;--ax0:-2.85;--ay0:-8.93;--ar0:-0.41;--ax1:-1.57;--ay1:1.19;--ar1:2.27;--ax2:2.29;--ay2:0.28;--ar2:0.59;--ax3:2.11;--ay3:-8.03;--ar3:2.00;--ax4:3.36;--ay4:6.74;--ar4:1.49;--ax5:-1.29;--ay5:-1.82;--ar5:-1.98;--ax6:1.61;--ay6:-7.88;--ar6:-2.16">Tek bir sadakat programı her senaryoda tutar mı?</li>
-      <li style="--dx:28;--dy:17;--s:1.15rem;--delay:-42.64s;--d:60s;--w:18ch;--ax0:-3.49;--ay0:-6.08;--ar0:-0.80;--ax1:-5.37;--ay1:-9.00;--ar1:-1.74;--ax2:-4.78;--ay2:-2.46;--ar2:-2.37;--ax3:4.49;--ay3:2.05;--ar3:-1.76;--ax4:-2.97;--ay4:-2.75;--ar4:-0.68;--ax5:-4.53;--ay5:6.28;--ar5:2.47;--ax6:-0.41;--ay6:-0.29;--ar6:-2.07">Ödül için gelen, ödülden sonra da gelir mi?</li>
-      <li style="--dx:73;--dy:47;--s:1.2rem;--delay:-13.31s;--d:54s;--w:16ch;--ax0:-4.77;--ay0:-2.83;--ar0:-1.18;--ax1:3.95;--ay1:-6.09;--ar1:-2.38;--ax2:5.41;--ay2:0.51;--ar2:-1.77;--ax3:0.52;--ay3:-8.51;--ar3:0.14;--ax4:5.74;--ay4:6.54;--ar4:0.98;--ax5:-2.87;--ay5:-2.40;--ar5:-1.66;--ax6:3.26;--ay6:0.59;--ar6:1.40">Müşteri neden gider, neden kalır?</li>
-      <li style="--dx:8;--dy:78;--s:1.45rem;--delay:-8.61s;--d:66s;--w:12ch;--ax0:-2.04;--ay0:-4.99;--ar0:1.56;--ax1:5.82;--ay1:6.35;--ar1:1.53;--ax2:3.82;--ay2:4.32;--ar2:-1.37;--ax3:0.21;--ay3:-2.60;--ar3:-2.36;--ax4:-5.66;--ay4:-3.97;--ar4:-1.20;--ax5:2.31;--ay5:8.22;--ar5:-0.26;--ax6:5.24;--ay6:8.78;--ar6:2.28">Sadakat ölçülebilir mi?</li>
-      <li style="--dx:50;--dy:17;--s:1.05rem;--delay:-12.30s;--d:44s;--w:18ch;--ax0:-1.62;--ay0:-5.03;--ar0:-1.37;--ax1:-3.64;--ay1:-5.32;--ar1:0.62;--ax2:4.80;--ay2:6.13;--ar2:-0.10;--ax3:1.84;--ay3:5.39;--ar3:-2.08;--ax4:1.93;--ay4:7.38;--ar4:1.41;--ax5:3.00;--ay5:-0.40;--ar5:-1.61;--ax6:3.47;--ay6:-3.01;--ar6:1.50">Sadık müşteri ile alışkanlığı olan müşteri aynı şey mi?</li>
-      <li style="--dx:73;--dy:78;--s:1.2rem;--delay:-52.32s;--d:56s;--w:18ch;--ax0:5.66;--ay0:-1.87;--ar0:-0.49;--ax1:5.36;--ay1:4.05;--ar1:-1.65;--ax2:-4.48;--ay2:-6.28;--ar2:2.02;--ax3:3.68;--ay3:-6.37;--ar3:1.63;--ax4:5.76;--ay4:2.83;--ar4:-0.75;--ax5:0.58;--ay5:-6.64;--ar5:-2.43;--ax6:5.65;--ay6:2.69;--ar6:0.13">Sadakat bir kez mi kazanılır, her gün yeniden mi?</li>
+      <li style="--dx:6;--dy:17;--s:1.5rem;--delay:-5.24s;--d:36s;--w:14ch;--ax0:-2.11;--ay0:-6.28;--ar0:0.75;--ax1:-5.13;--ay1:0.65;--ar1:-0.67;--ax2:-5.30;--ay2:0.13;--ar2:-2.31;--ax3:-0.80;--ay3:-7.74;--ar3:-2.05;--ax4:-0.91;--ay4:5.88;--ar4:-1.88;--ax5:-3.32;--ay5:2.29;--ar5:2.24;--ax6:0.93;--ay6:-1.86;--ar6:2.38">Sadakat satın alınabilir mi?</li>
+      <li style="--dx:51;--dy:47;--s:1.15rem;--delay:-16.85s;--d:29s;--w:18ch;--ax0:-5.44;--ay0:6.45;--ar0:-1.05;--ax1:-4.27;--ay1:-6.88;--ar1:-0.96;--ax2:3.79;--ay2:-5.75;--ar2:0.41;--ax3:1.67;--ay3:-2.30;--ar3:0.24;--ax4:-5.25;--ay4:-7.93;--ar4:-1.47;--ax5:2.16;--ay5:-1.30;--ar5:-0.93;--ax6:1.03;--ay6:-0.84;--ar6:-1.00">Puan vermek sadakat için yeterli midir?</li>
+      <li style="--dx:30;--dy:78;--s:1.4rem;--delay:-5.93s;--d:40s;--w:14ch;--ax0:3.53;--ay0:3.58;--ar0:-1.28;--ax1:0.89;--ay1:0.45;--ar1:1.88;--ax2:2.75;--ay2:-3.82;--ar2:2.40;--ax3:-4.58;--ay3:-1.47;--ar3:1.29;--ax4:-4.18;--ay4:-0.20;--ar4:-2.30;--ax5:2.02;--ay5:4.76;--ar5:0.37;--ax6:4.51;--ay6:-3.35;--ar6:0.98">İndirim bitince kim kalır?</li>
+      <li style="--dx:72;--dy:17;--s:1.1rem;--delay:-32.31s;--d:33s;--w:17ch;--ax0:1.13;--ay0:1.44;--ar0:-0.22;--ax1:4.08;--ay1:8.00;--ar1:-0.13;--ax2:1.97;--ay2:-7.91;--ar2:1.01;--ax3:1.77;--ay3:8.88;--ar3:1.61;--ax4:-2.58;--ay4:-2.06;--ar4:0.84;--ax5:-5.73;--ay5:-0.69;--ar5:-1.66;--ax6:-4.59;--ay6:-7.94;--ar6:1.34">Sadakat yaratacak sihirli bir şablon var mıdır?</li>
+      <li style="--dx:7;--dy:47;--s:1.3rem;--delay:-42.24s;--d:44s;--w:14ch;--ax0:-4.45;--ay0:-4.54;--ar0:-0.55;--ax1:4.46;--ay1:-7.55;--ar1:-0.25;--ax2:0.59;--ay2:6.90;--ar2:1.60;--ax3:4.37;--ay3:-3.99;--ar3:-0.42;--ax4:-1.69;--ay4:6.92;--ar4:2.29;--ax5:-4.19;--ay5:-5.83;--ar5:-1.34;--ax6:-3.20;--ay6:-0.27;--ar6:0.45">Bugün gelen yarın da gelir mi?</li>
+      <li style="--dx:52;--dy:78;--s:1.05rem;--delay:-26.34s;--d:30s;--w:18ch;--ax0:-2.85;--ay0:-8.93;--ar0:-0.41;--ax1:-1.57;--ay1:1.19;--ar1:2.27;--ax2:2.29;--ay2:0.28;--ar2:0.59;--ax3:2.11;--ay3:-8.03;--ar3:2.00;--ax4:3.36;--ay4:6.74;--ar4:1.49;--ax5:-1.29;--ay5:-1.82;--ar5:-1.98;--ax6:1.61;--ay6:-7.88;--ar6:-2.16">Tek bir sadakat programı her senaryoda tutar mı?</li>
+      <li style="--dx:28;--dy:17;--s:1.15rem;--delay:-27.01s;--d:38s;--w:18ch;--ax0:-3.49;--ay0:-6.08;--ar0:-0.80;--ax1:-5.37;--ay1:-9.00;--ar1:-1.74;--ax2:-4.78;--ay2:-2.46;--ar2:-2.37;--ax3:4.49;--ay3:2.05;--ar3:-1.76;--ax4:-2.97;--ay4:-2.75;--ar4:-0.68;--ax5:-4.53;--ay5:6.28;--ar5:2.47;--ax6:-0.41;--ay6:-0.29;--ar6:-2.07">Ödül için gelen, ödülden sonra da gelir mi?</li>
+      <li style="--dx:73;--dy:47;--s:1.2rem;--delay:-8.38s;--d:34s;--w:16ch;--ax0:-4.77;--ay0:-2.83;--ar0:-1.18;--ax1:3.95;--ay1:-6.09;--ar1:-2.38;--ax2:5.41;--ay2:0.51;--ar2:-1.77;--ax3:0.52;--ay3:-8.51;--ar3:0.14;--ax4:5.74;--ay4:6.54;--ar4:0.98;--ax5:-2.87;--ay5:-2.40;--ar5:-1.66;--ax6:3.26;--ay6:0.59;--ar6:1.40">Müşteri neden gider, neden kalır?</li>
+      <li style="--dx:8;--dy:78;--s:1.45rem;--delay:-5.35s;--d:41s;--w:12ch;--ax0:-2.04;--ay0:-4.99;--ar0:1.56;--ax1:5.82;--ay1:6.35;--ar1:1.53;--ax2:3.82;--ay2:4.32;--ar2:-1.37;--ax3:0.21;--ay3:-2.60;--ar3:-2.36;--ax4:-5.66;--ay4:-3.97;--ar4:-1.20;--ax5:2.31;--ay5:8.22;--ar5:-0.26;--ax6:5.24;--ay6:8.78;--ar6:2.28">Sadakat ölçülebilir mi?</li>
+      <li style="--dx:50;--dy:17;--s:1.05rem;--delay:-7.55s;--d:27s;--w:18ch;--ax0:-1.62;--ay0:-5.03;--ar0:-1.37;--ax1:-3.64;--ay1:-5.32;--ar1:0.62;--ax2:4.80;--ay2:6.13;--ar2:-0.10;--ax3:1.84;--ay3:5.39;--ar3:-2.08;--ax4:1.93;--ay4:7.38;--ar4:1.41;--ax5:3.00;--ay5:-0.40;--ar5:-1.61;--ax6:3.47;--ay6:-3.01;--ar6:1.50">Sadık müşteri ile alışkanlığı olan müşteri aynı şey mi?</li>
+      <li style="--dx:73;--dy:78;--s:1.2rem;--delay:-32.70s;--d:35s;--w:18ch;--ax0:5.66;--ay0:-1.87;--ar0:-0.49;--ax1:5.36;--ay1:4.05;--ar1:-1.65;--ax2:-4.48;--ay2:-6.28;--ar2:2.02;--ax3:3.68;--ay3:-6.37;--ar3:1.63;--ax4:5.76;--ay4:2.83;--ar4:-0.75;--ax5:0.58;--ay5:-6.64;--ar5:-2.43;--ax6:5.65;--ay6:2.69;--ar6:0.13">Sadakat bir kez mi kazanılır, her gün yeniden mi?</li>
     </ul>
     <div class="wrap">
       <h1>Müşteri sadakati şehir efsanesi mi, yoksa gerçek mi?</h1>
@@ -255,34 +259,34 @@
     </div>
     <div class="stage" id="stage">
       <ul class="brands dim" aria-label="Müşteri sadakat programı işleten markalar">
-        <li style="--b:2.5px;--fs:2.7rem;--o:0.9;--t:4%;--d:84s;--dl:-0.0s;--tm:1%;--dm:72s;--dlm:-0.0s"><span class="n">Migros</span><span class="s">market</span></li>
-        <li style="--b:2px;--fs:2.0rem;--o:0.6;--t:4%;--d:84s;--dl:-16.8s;--tm:21%;--dm:72s;--dlm:-11.0s"><span class="n">Teknosa</span><span class="s">teknoloji perakendesi</span></li>
-        <li style="--b:3px;--fs:2.4rem;--o:0.75;--t:4%;--d:84s;--dl:-33.6s;--tm:1%;--dm:72s;--dlm:-24.0s"><span class="n">Gratis</span><span class="s">kozmetik</span></li>
-        <li style="--b:2.5px;--fs:2.5rem;--o:0.8;--t:4%;--d:84s;--dl:-50.4s;--tm:1%;--dm:72s;--dlm:-48.0s"><span class="n">Opet</span><span class="s">akaryakıt</span></li>
-        <li style="--b:3px;--fs:2.6rem;--o:0.55;--t:4%;--d:84s;--dl:-67.2s;--tm:21%;--dm:72s;--dlm:-59.0s"><span class="n">IKEA</span><span class="s">mobilya</span></li>
-        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:38%;--d:104s;--dl:-9.0s;--tm:41%;--dm:72s;--dlm:-22.0s"><span class="n">Hepsiburada</span><span class="s">e-ticaret</span></li>
-        <li style="--b:3px;--fs:2.5rem;--o:0.6;--t:38%;--d:104s;--dl:-35.0s;--tm:41%;--dm:72s;--dlm:-46.0s"><span class="n">Turkcell</span><span class="s">telekom</span></li>
-        <li style="--b:2.5px;--fs:2.8rem;--o:0.9;--t:38%;--d:104s;--dl:-61.0s;--tm:21%;--dm:72s;--dlm:-35.0s"><span class="n">Koton</span><span class="s">giyim</span></li>
-        <li style="--b:2px;--fs:2.3rem;--o:0.7;--t:38%;--d:104s;--dl:-87.0s;--tm:61%;--dm:72s;--dlm:-69.0s"><span class="n">Starbucks</span><span class="s">kahve</span></li>
-        <li style="--b:2px;--fs:2.1rem;--o:0.9;--t:71%;--d:70s;--dl:-18.0s;--tm:61%;--dm:72s;--dlm:-33.0s"><span class="n">Türk Hava Yolları</span><span class="s">havayolu</span></li>
-        <li style="--b:3px;--fs:2.3rem;--o:0.6;--t:71%;--d:70s;--dl:-35.5s;--tm:81%;--dm:72s;--dlm:-44.0s"><span class="n">Garanti BBVA</span><span class="s">bankacılık</span></li>
-        <li style="--b:2.5px;--fs:2.7rem;--o:0.75;--t:71%;--d:70s;--dl:-53.0s;--tm:41%;--dm:72s;--dlm:-70.0s"><span class="n">D&amp;R</span><span class="s">kitap</span></li>
-        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:71%;--d:70s;--dl:-70.5s;--tm:81%;--dm:72s;--dlm:-80.0s"><span class="n">Yemeksepeti</span><span class="s">yemek siparişi</span></li>
+        <li style="--b:2.5px;--fs:2.7rem;--o:0.9;--t:4%;--d:40.2s;--dl:-0.0s;--tm:1%;--dm:34.5s;--dlm:-0.0s"><span class="n">Migros</span><span class="s">market</span></li>
+        <li style="--b:2px;--fs:2.0rem;--o:0.6;--t:4%;--d:40.2s;--dl:-8.0s;--tm:21%;--dm:34.5s;--dlm:-5.3s"><span class="n">Teknosa</span><span class="s">teknoloji perakendesi</span></li>
+        <li style="--b:3px;--fs:2.4rem;--o:0.75;--t:4%;--d:40.2s;--dl:-16.1s;--tm:1%;--dm:34.5s;--dlm:-11.5s"><span class="n">Gratis</span><span class="s">kozmetik</span></li>
+        <li style="--b:2.5px;--fs:2.5rem;--o:0.8;--t:4%;--d:40.2s;--dl:-24.1s;--tm:1%;--dm:34.5s;--dlm:-22.9s"><span class="n">Opet</span><span class="s">akaryakıt</span></li>
+        <li style="--b:3px;--fs:2.6rem;--o:0.55;--t:4%;--d:40.2s;--dl:-32.1s;--tm:21%;--dm:34.5s;--dlm:-28.2s"><span class="n">IKEA</span><span class="s">mobilya</span></li>
+        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:38%;--d:49.8s;--dl:-4.3s;--tm:41%;--dm:34.5s;--dlm:-10.5s"><span class="n">Hepsiburada</span><span class="s">e-ticaret</span></li>
+        <li style="--b:3px;--fs:2.5rem;--o:0.6;--t:38%;--d:49.8s;--dl:-16.7s;--tm:41%;--dm:34.5s;--dlm:-22.0s"><span class="n">Turkcell</span><span class="s">telekom</span></li>
+        <li style="--b:2.5px;--fs:2.8rem;--o:0.9;--t:38%;--d:49.8s;--dl:-29.2s;--tm:21%;--dm:34.5s;--dlm:-16.7s"><span class="n">Koton</span><span class="s">giyim</span></li>
+        <li style="--b:2px;--fs:2.3rem;--o:0.7;--t:38%;--d:49.8s;--dl:-41.6s;--tm:61%;--dm:34.5s;--dlm:-33.0s"><span class="n">Starbucks</span><span class="s">kahve</span></li>
+        <li style="--b:2px;--fs:2.1rem;--o:0.9;--t:71%;--d:33.5s;--dl:-8.6s;--tm:61%;--dm:34.5s;--dlm:-15.7s"><span class="n">Türk Hava Yolları</span><span class="s">havayolu</span></li>
+        <li style="--b:3px;--fs:2.3rem;--o:0.6;--t:71%;--d:33.5s;--dl:-17.0s;--tm:81%;--dm:34.5s;--dlm:-21.1s"><span class="n">Garanti BBVA</span><span class="s">bankacılık</span></li>
+        <li style="--b:2.5px;--fs:2.7rem;--o:0.75;--t:71%;--d:33.5s;--dl:-25.3s;--tm:41%;--dm:34.5s;--dlm:-33.5s"><span class="n">D&amp;R</span><span class="s">kitap</span></li>
+        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:71%;--d:33.5s;--dl:-33.8s;--tm:81%;--dm:34.5s;--dlm:-38.2s"><span class="n">Yemeksepeti</span><span class="s">yemek siparişi</span></li>
       </ul>
       <ul class="brands lit" aria-hidden="true">
-        <li style="--b:2.5px;--fs:2.7rem;--o:0.9;--t:4%;--d:84s;--dl:-0.0s;--tm:1%;--dm:72s;--dlm:-0.0s"><span class="n">Migros</span><span class="s">market</span></li>
-        <li style="--b:2px;--fs:2.0rem;--o:0.6;--t:4%;--d:84s;--dl:-16.8s;--tm:21%;--dm:72s;--dlm:-11.0s"><span class="n">Teknosa</span><span class="s">teknoloji perakendesi</span></li>
-        <li style="--b:3px;--fs:2.4rem;--o:0.75;--t:4%;--d:84s;--dl:-33.6s;--tm:1%;--dm:72s;--dlm:-24.0s"><span class="n">Gratis</span><span class="s">kozmetik</span></li>
-        <li style="--b:2.5px;--fs:2.5rem;--o:0.8;--t:4%;--d:84s;--dl:-50.4s;--tm:1%;--dm:72s;--dlm:-48.0s"><span class="n">Opet</span><span class="s">akaryakıt</span></li>
-        <li style="--b:3px;--fs:2.6rem;--o:0.55;--t:4%;--d:84s;--dl:-67.2s;--tm:21%;--dm:72s;--dlm:-59.0s"><span class="n">IKEA</span><span class="s">mobilya</span></li>
-        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:38%;--d:104s;--dl:-9.0s;--tm:41%;--dm:72s;--dlm:-22.0s"><span class="n">Hepsiburada</span><span class="s">e-ticaret</span></li>
-        <li style="--b:3px;--fs:2.5rem;--o:0.6;--t:38%;--d:104s;--dl:-35.0s;--tm:41%;--dm:72s;--dlm:-46.0s"><span class="n">Turkcell</span><span class="s">telekom</span></li>
-        <li style="--b:2.5px;--fs:2.8rem;--o:0.9;--t:38%;--d:104s;--dl:-61.0s;--tm:21%;--dm:72s;--dlm:-35.0s"><span class="n">Koton</span><span class="s">giyim</span></li>
-        <li style="--b:2px;--fs:2.3rem;--o:0.7;--t:38%;--d:104s;--dl:-87.0s;--tm:61%;--dm:72s;--dlm:-69.0s"><span class="n">Starbucks</span><span class="s">kahve</span></li>
-        <li style="--b:2px;--fs:2.1rem;--o:0.9;--t:71%;--d:70s;--dl:-18.0s;--tm:61%;--dm:72s;--dlm:-33.0s"><span class="n">Türk Hava Yolları</span><span class="s">havayolu</span></li>
-        <li style="--b:3px;--fs:2.3rem;--o:0.6;--t:71%;--d:70s;--dl:-35.5s;--tm:81%;--dm:72s;--dlm:-44.0s"><span class="n">Garanti BBVA</span><span class="s">bankacılık</span></li>
-        <li style="--b:2.5px;--fs:2.7rem;--o:0.75;--t:71%;--d:70s;--dl:-53.0s;--tm:41%;--dm:72s;--dlm:-70.0s"><span class="n">D&amp;R</span><span class="s">kitap</span></li>
-        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:71%;--d:70s;--dl:-70.5s;--tm:81%;--dm:72s;--dlm:-80.0s"><span class="n">Yemeksepeti</span><span class="s">yemek siparişi</span></li>
+        <li style="--b:2.5px;--fs:2.7rem;--o:0.9;--t:4%;--d:40.2s;--dl:-0.0s;--tm:1%;--dm:34.5s;--dlm:-0.0s"><span class="n">Migros</span><span class="s">market</span></li>
+        <li style="--b:2px;--fs:2.0rem;--o:0.6;--t:4%;--d:40.2s;--dl:-8.0s;--tm:21%;--dm:34.5s;--dlm:-5.3s"><span class="n">Teknosa</span><span class="s">teknoloji perakendesi</span></li>
+        <li style="--b:3px;--fs:2.4rem;--o:0.75;--t:4%;--d:40.2s;--dl:-16.1s;--tm:1%;--dm:34.5s;--dlm:-11.5s"><span class="n">Gratis</span><span class="s">kozmetik</span></li>
+        <li style="--b:2.5px;--fs:2.5rem;--o:0.8;--t:4%;--d:40.2s;--dl:-24.1s;--tm:1%;--dm:34.5s;--dlm:-22.9s"><span class="n">Opet</span><span class="s">akaryakıt</span></li>
+        <li style="--b:3px;--fs:2.6rem;--o:0.55;--t:4%;--d:40.2s;--dl:-32.1s;--tm:21%;--dm:34.5s;--dlm:-28.2s"><span class="n">IKEA</span><span class="s">mobilya</span></li>
+        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:38%;--d:49.8s;--dl:-4.3s;--tm:41%;--dm:34.5s;--dlm:-10.5s"><span class="n">Hepsiburada</span><span class="s">e-ticaret</span></li>
+        <li style="--b:3px;--fs:2.5rem;--o:0.6;--t:38%;--d:49.8s;--dl:-16.7s;--tm:41%;--dm:34.5s;--dlm:-22.0s"><span class="n">Turkcell</span><span class="s">telekom</span></li>
+        <li style="--b:2.5px;--fs:2.8rem;--o:0.9;--t:38%;--d:49.8s;--dl:-29.2s;--tm:21%;--dm:34.5s;--dlm:-16.7s"><span class="n">Koton</span><span class="s">giyim</span></li>
+        <li style="--b:2px;--fs:2.3rem;--o:0.7;--t:38%;--d:49.8s;--dl:-41.6s;--tm:61%;--dm:34.5s;--dlm:-33.0s"><span class="n">Starbucks</span><span class="s">kahve</span></li>
+        <li style="--b:2px;--fs:2.1rem;--o:0.9;--t:71%;--d:33.5s;--dl:-8.6s;--tm:61%;--dm:34.5s;--dlm:-15.7s"><span class="n">Türk Hava Yolları</span><span class="s">havayolu</span></li>
+        <li style="--b:3px;--fs:2.3rem;--o:0.6;--t:71%;--d:33.5s;--dl:-17.0s;--tm:81%;--dm:34.5s;--dlm:-21.1s"><span class="n">Garanti BBVA</span><span class="s">bankacılık</span></li>
+        <li style="--b:2.5px;--fs:2.7rem;--o:0.75;--t:71%;--d:33.5s;--dl:-25.3s;--tm:41%;--dm:34.5s;--dlm:-33.5s"><span class="n">D&amp;R</span><span class="s">kitap</span></li>
+        <li style="--b:2px;--fs:2.2rem;--o:0.85;--t:71%;--d:33.5s;--dl:-33.8s;--tm:81%;--dm:34.5s;--dlm:-38.2s"><span class="n">Yemeksepeti</span><span class="s">yemek siparişi</span></li>
       </ul>
     </div>
     <div class="wrap">
